@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dalex-p3x"
+version = "0.1.0"
+description = "DALEX Codec (P3X): dizionario + base62/delta. PACK v1, v2, v2X, v3X."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { file = "LICENSE" }
+authors = [{ name = "dany" }]
+keywords = ["compression", "codec", "text", "dictionary", "delta", "base62"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: System :: Archiving :: Compression",
+  "License :: OSI Approved :: Apache Software License",
+]
+
+# Se in futuro aggiungi dipendenze, mettile qui:
+# dependencies = ["rich>=13.0"]
+
+[project.scripts]
+# crea il comando globale "p3x"
+p3x = "p3x.dalex_codec:main"
+
+[project.urls]
+Homepage = "https://github.com/masterita/dalex-p3x"
+Repository = "https://github.com/masterita/dalex-p3x"
+Issues = "https://github.com/masterita/dalex-p3x/issues"
+
+
+[tool.hatch.build]
+# Includi anche il dizionario nel pacchetto (wheel/sdist)
+include = [
+  "src/p3x/codec_dictionary.json",
+]
+
+[tool.hatch.build.targets.wheel]
+# Pacchetto Python da includere (src layout)
+packages = ["src/p3x"]
